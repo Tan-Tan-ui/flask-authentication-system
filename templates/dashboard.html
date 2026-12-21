@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/sidenav.css">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>dashboard</title>
+</head>
+<body>
+    <div class="sidenav">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Client</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h3>Dashboard</h3>
+
+            <div class="account">
+                <button class="account-btn">
+                    My Account
+                </button>
+
+                <div class="class-menu">
+                    <h3>{{ session["name"] }}</h3>
+                    <p>{{ session["email"] }}</p>
+                    <p>{{ session["address"] }}</p>
+                    <hr>
+                    <a href="#">Account setting</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

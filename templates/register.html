@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Register</title>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="register_container">
+            <h1>Register</h1><br><hr>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+
+            <form action="/register" method="POST">
+                <label for="name">Fullname</label>
+                <input type="text" name="name" id="name" placeholder="fullname"><br>
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="Email">
+
+                 <label for="address">Address</label>
+                <input type="text" name="address" id="address" placeholder="Address"><br>
+
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="Password"><br>
+
+                <label for="confirm_password">Confirm password</label>
+                <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm password"><br><hr>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account?<a href="{{ url_for('login') }}"> Login here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

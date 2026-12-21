@@ -1,0 +1,7 @@
+_pycache_/
+*.pyc
+venv/
+.venv/
+myworld/
+.env
+.vscode

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>login</title>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="login_container">
+            <h1>Login</h1><br><hr><br>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="/login" method="POST">
+                <label for="email">Email: </label>
+                <input type="email" name="email" id="email" placeholder="Email"><br>
+
+                <label for="password">Password: </label> 
+                <input type="password" name="password" id="password" placeholder="Password"><br><hr>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>don't have an account yet? <a href="{{ url_for('register') }}">Register here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
