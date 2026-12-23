@@ -1,14 +1,57 @@
 from flask import Flask, render_template, url_for, flash, session, request, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
+from authlib.integrations.flask_client import OAuth
 from dotenv import load_dotenv
 from database import get_connected
 import os
 
-load_dotenv()
-
 app = Flask(__name__)
 
 app.secret_key = os.getenv("SECRET_KEY")
+
+oauth = OAuth(app)
+
+load_dotenv(override=True)
+
+oauth.register(
+    name="facebook",
+    client_id=os.getenv("FACEBOOK_CLIENT_ID"),
+    client_secret=os.getenv("FACEBOOK_CLIENT_SECRET"),
+    authorize_url="https://www.facebook.com/v27.0/dialog/oauth",
+    access_token_url="https://graph.facebook.com/v27.0/oauth/access_token",
+    api_base_url="https://graph.facebook.com/v27.0/",
+    client_kwargs={
+        "scope": "email"
+    }
+    
+)
+
+@app.route("/login/facebook")
+def facebook_login():
+    redirect_uri = url_for(
+        "facebook_callback",
+        _external=True
+    )
+
+    return oauth.facebook.authorize_redirect(redirect_uri)
+
+
+@app.route("/login/facebook/callback")
+def facebook_callback():
+    token = oauth.facebook.authorize_access_token()
+
+    response = oauth.facebook.get(
+        "me",
+        params={"fields": "id,name,email"}
+    )
+
+    response.raise_for_status()
+
+    user_info = response.json()
+
+    print(user_info)
+
+    return redirect(url_for("dashboard"))
 
 @app.route("/register", methods = ['GET','POST'])
 def register():
