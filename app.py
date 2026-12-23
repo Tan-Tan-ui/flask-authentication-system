@@ -53,6 +53,10 @@ def facebook_callback():
 
     return redirect(url_for("dashboard"))
 
+@app.route("/")
+def home():
+    return redirect(url_for("login"))
+
 @app.route("/register", methods = ['GET','POST'])
 def register():
     if request.method == "POST":
@@ -182,4 +186,6 @@ def logout():
     return redirect(url_for("login"))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host="localhost",
+            port="5000",
+            debug=True)
