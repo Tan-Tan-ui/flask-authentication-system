@@ -10,6 +10,10 @@ app = Flask(__name__)
 
 app.secret_key = os.getenv("SECRET_KEY")
 
+@app.route("/")
+def home():
+    return redirect(url_for("login"))
+
 @app.route("/register", methods = ['GET','POST'])
 def register():
     if request.method == "POST":
