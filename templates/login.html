@@ -23,17 +23,15 @@
                 <input type="email" name="email" id="email" placeholder="Email"><br>
 
                 <label for="password">Password: </label> 
-                <input type="password" name="password" id="password" placeholder="Password"><br><hr>
-                
-                <a href="{{ url_for('facebook_login') }}">
-                    Login with Facebook
-                </a>
-                
+                <input type="password" name="password" id="password" placeholder="Password"><br><hr><br>
+            
+                <button type="submit">Login</button><br><br>
 
-                <button type="submit">Login</button>
+                <a href="{{ url_for('facebook_login') }}" class="facebook-btn">Login with Facebook</a><br><br>
+                <a href="{{ url_for('google_login') }}" class="google-btn">Login with google</a>
             </form>
-
-            <p>don't have an account yet? <a href="{{ url_for('register') }}">Register here</a></p>
+            
+            <p>don't have an account yet? <a href="{{ url_for('register') }}" class="register-btn">Register here</a></p>
         </div>
     </div>
 
