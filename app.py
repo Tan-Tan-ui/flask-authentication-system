@@ -23,7 +23,6 @@ oauth.register(
     client_kwargs={
         "scope": "email"
     }
-    
 )
 
 @app.route("/login/facebook")
@@ -38,6 +37,11 @@ def facebook_login():
 
 @app.route("/login/facebook/callback")
 def facebook_callback():
+
+    if request.args.get("error"):
+        flash("Facebook login cancelled.")
+        return redirect(url_for("login"))
+
     token = oauth.facebook.authorize_access_token()
 
     response = oauth.facebook.get(
@@ -52,6 +56,61 @@ def facebook_callback():
     print(user_info)
 
     return redirect(url_for("dashboard"))
+
+oauth.register(
+    name="google",
+    client_id=os.getenv("GOOGLE_CLIENT_ID"),
+    client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
+    server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+    client_kwargs={
+        "scope": "openid email profile"
+    }
+)
+
+@app.route("/login/google")
+def google_login():
+
+    redirect_uri = url_for(
+        "google_callback",
+        _external = True
+    )
+
+    return oauth.google.authorize_redirect(redirect_uri)
+
+@app.route("/login/google/callback")
+def google_callback():
+
+    token = oauth.google.authorize_access_token()
+    user_info = token.get("userinfo")
+
+    if not user_info or not user_info.get("email_verified"):
+        flash("Google email verification failed.")
+        return redirect(url_for("login"))
+
+    conn = get_connected()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM user WHERE email = %s",
+        (user_info["email"],)
+    )
+
+    user = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if user:
+        session.clear()
+        session["id"] = user[0]
+        session["name"] = user[1]
+        session["email"] = user[2]
+        session["address"] = user[3]
+
+        return redirect(url_for("dashboard"))
+
+    flash("No existing account found. Please register first.")
+    return redirect(url_for("register"))
 
 @app.route("/")
 def home():
@@ -179,10 +238,16 @@ def login():
 
 @app.route("/dashboard")
 def dashboard():
+
+    if "id" not in session:
+        flash("please login first")
+        return (redirect(url_for("login")))
+
     return render_template("dashboard.html")
 
 @app.route("/logout")
 def logout():
+    session.clear()
     return redirect(url_for("login"))
 
 if __name__ == '__main__':
